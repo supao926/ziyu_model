@@ -1,0 +1,108 @@
+# Command for training
+## Whole liver model
+### U-net model with different numbers of connected block
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_concate_5  -Unet True -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_concate_4  -Unet True -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 4 -batch_size 10 -epochs 100
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_concate_3  -Unet True -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 3 -batch_size 10 -epochs 100
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_concate_2  -Unet True -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 2 -batch_size 10 -epochs 100
+
+### Consecutive 2 image model with different numbers of connected block using loss_ratio=1:3 (Direction : T12 -> L5)
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn5_loss3   -crnn True -consecutive 2 -loss_ratio 3 -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn4_loss3   -crnn True -consecutive 2 -loss_ratio 3 -blocks 4 -block_channels [12,16,32,48,64] -block_conv 2 -connected 4 -batch_size 10 -epochs 100
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn3_loss3   -crnn True -consecutive 2 -loss_ratio 3 -blocks 3 -block_channels [12,16,32,48,64] -block_conv 2 -connected 3 -batch_size 10 -epochs 100
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn2_loss3   -crnn True -consecutive 2 -loss_ratio 3 -blocks 2 -block_channels [12,16,32,48,64] -block_conv 2 -connected 2 -batch_size 10 -epochs 100
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn1_loss3   -crnn True -consecutive 2 -loss_ratio 3 -blocks 1 -block_channels [12,16,32,48,64] -block_conv 2 -connected 1 -batch_size 10 -epochs 100
+
+### Consecutive 2 image model with all connected block using loss_ratio=1:5 and 1:10 (Direction : T12 -> L5)
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn5_loss5   -crnn True -consecutive 2 -loss_ratio 5 -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn5_loss10  -crnn True -consecutive 2 -loss_ratio 10 -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+
+### Consecutive 2 image model with all connected block using loss_ratio=1:3 (Direction : L5 -> T12)
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn5_rever   -crnn True -consecutive 2 -loss_ratio 3 -reverse True -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+
+### Consecutive 3 image model with different numbers of connected block using loss_ratio=1:4:1
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons3_conn5_loss2   -crnn True -consecutive 3 -loss_ratio 2 -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons3_conn4_loss2   -crnn True -consecutive 3 -loss_ratio 2 -blocks 4 -block_channels [12,16,32,48,64] -block_conv 2 -connected 4 -batch_size 10 -epochs 100
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons3_conn3_loss2   -crnn True -consecutive 3 -loss_ratio 2 -blocks 3 -block_channels [12,16,32,48,64] -block_conv 2 -connected 3 -batch_size 10 -epochs 100
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons3_conn2_loss2   -crnn True -consecutive 3 -loss_ratio 2 -blocks 2 -block_channels [12,16,32,48,64] -block_conv 2 -connected 2 -batch_size 10 -epochs 100
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons3_conn1_loss2   -crnn True -consecutive 3 -loss_ratio 2 -blocks 1 -block_channels [12,16,32,48,64] -block_conv 2 -connected 1 -batch_size 10 -epochs 100
+
+### Consecutive 3 image model with all connected block using loss_ratio=1:10
+python main.py -train True    -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons3_conn5_loss10  -crnn True -consecutive 3 -loss_ratio 10 -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+
+
+## Right liver model
+### U-net model
+python main.py -train True    -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_concate_5  -Unet True -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+
+### Consecutive 2 image model using loss_ratio=1:3 (Direction : T12 -> L5)
+python main.py -train True    -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_cons2_conn5_loss3   -crnn True -consecutive 2 -loss_ratio 3 -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+
+### Consecutive 3 image model using loss_ratio=1:2:1
+python main.py -train True    -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_cons3_conn5_loss2   -crnn True -consecutive 3 -loss_ratio 2 -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+
+### U-net model with whole liver prediction
+python main.py -train True    -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_concate_5_add_feature  -add_feature feature_1 -Unet True -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+
+### Consecutive 2 image model with whole liver prediction using loss_ratio=1:3 (Direction : T12 -> L5)
+python main.py -train True    -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_cons2_conn5_loss3_add_feature  -add_feature feature_1 -crnn True -consecutive 2 -loss_ratio 3 -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+
+### Consecutive 3 image model with whole liver prediction using loss_ratio=1:2:1
+python main.py -train True    -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_cons3_conn5_loss2_add_feature  -add_feature feature_1 -crnn True -consecutive 3 -loss_ratio 2 -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+
+### Transfer learning model
+python main.py -train True    -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_cons2_conn5_transfer -crnn True -consecutive 2 -loss_ratio 3 -transfer ./experiment/wholeLiver_cons2_conn5_loss3 -blocks 5 -block_channels [12,16,32,48,64] -block_conv 2 -connected 5 -batch_size 10 -epochs 100
+
+# Command for evaluation
+### U-net model with different numbers of connected block
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_concate_5  -Unet True -batch_size 10 -plot True
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_concate_4  -Unet True -batch_size 10 -plot True
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_concate_3  -Unet True -batch_size 10 -plot True
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_concate_2  -Unet True -batch_size 10 -plot True
+
+### Consecutive 2 image model with different numbers of connected block using loss_ratio=1:3 (Direction : T12 -> L5)
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn5_loss3 -crnn True -consecutive 2 -loss_ratio 3 -batch_size 10 -plot True
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn4_loss3 -crnn True -consecutive 2 -loss_ratio 3 -batch_size 10 -plot True
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn3_loss3 -crnn True -consecutive 2 -loss_ratio 3 -batch_size 10 -plot True
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn2_loss3 -crnn True -consecutive 2 -loss_ratio 3 -batch_size 10 -plot True
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn1_loss3 -crnn True -consecutive 2 -loss_ratio 3 -batch_size 10 -plot True
+
+### Consecutive 2 image model with all connected block using loss_ratio=1:5 and 1:10 (Direction : T12 -> L5)
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn5_loss5 -crnn True -consecutive 2 -loss_ratio 5 -batch_size 10 -plot True
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn5_loss10 -crnn True -consecutive 2 -loss_ratio 10 -batch_size 10 -plot True
+
+### Consecutive 2 image model with all connected block using loss_ratio=1:3 (Direction : L5 -> T12)
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons2_conn5_rever -crnn True -consecutive 2 -loss_ratio 3 -reverse True -batch_size 10 -plot True
+
+### Consecutive 3 image model with different numbers of connected block using loss_ratio=1:4:1
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons3_conn5_loss2 -crnn True -consecutive 3 -loss_ratio 2 -batch_size 10 -plot True
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons3_conn4_loss2 -crnn True -consecutive 3 -loss_ratio 2 -batch_size 10 -plot True
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons3_conn3_loss2 -crnn True -consecutive 3 -loss_ratio 2 -batch_size 10 -plot True
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons3_conn2_loss2 -crnn True -consecutive 3 -loss_ratio 2 -batch_size 10 -plot True
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons3_conn1_loss2 -crnn True -consecutive 3 -loss_ratio 2 -batch_size 10 -plot True
+
+### Consecutive 3 image model with all connected block using loss_ratio=1:5 and 1:10
+python main.py -evaluate True  -large_dataset True -training_path ./data/wholeliver/OR/ -target_path ./data/wholeliver/GT/ -index ./data/wholeliver/index.csv -gpu 0 -model_dest ./experiment/wholeLiver_cons3_conn5_loss10  -crnn True -consecutive 3 -loss_ratio 10 -batch_size 10 -plot True
+
+
+## Right liver model
+### U-net model
+python main.py -evaluate True  -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_concate_5 -Unet True -batch_size 10 -plot True
+
+### Consecutive 2 image model using loss_ratio=1:3 (Direction : T12 -> L5)
+python main.py -evaluate True  -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_cons2_conn5_loss3 -crnn True -consecutive 2 -loss_ratio 3 -batch_size 10 -plot True
+
+### Consecutive 3 image model using loss_ratio=1:2:1
+python main.py -evaluate True  -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_cons3_conn5_loss2 -crnn True -consecutive 3 -loss_ratio 2 -batch_size 10 -plot True
+
+### U-net model with whole liver prediction
+python main.py -evaluate True  -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_concate_5_add_feature -add_feature feature_1 -Unet True -batch_size 10 -plot True
+
+### Consecutive 2 image model with whole liver prediction using loss_ratio=1:3 (Direction : T12 -> L5)
+python main.py -evaluate True  -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_cons2_conn5_loss3_add_feature -add_feature feature_1 -crnn True -consecutive 2 -loss_ratio 3 -batch_size 10 -plot True
+
+### Consecutive 3 image model with whole liver prediction using loss_ratio=1:2:1
+python main.py -evaluate True  -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_cons3_conn5_loss2_add_feature -add_feature feature_1 True -consecutive 3 -loss_ratio 2 -batch_size 10 -plot True
+
+### Transfer learning model
+python main.py -evaluate True  -large_dataset True -training_path ./data/Right/OR/ -target_path ./data/Right/GT/ -index ./data/Right/index.csv -gpu 0 -model_dest ./experiment/rightLiver_cons2_conn5_transfer -crnn True -consecutive 2 -loss_ratio 3 -batch_size 10 -plot True
